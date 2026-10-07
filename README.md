@@ -15,8 +15,7 @@ It was intended to be a fork of [LMKD-PSI-Activator](https://github.com/lululoid
 - Pure memory management optimization module, not containing other placebo and supporting all mainstream platforms like Qualcomm, MediaTek, Unisoc, and many other platforms
 - Follow the lmkd guidelines and standards based on AOSP/Google, while manually tuning some parameters, making lmkd more accurate and efficient based on the upstream
 - In certain lmkd properties, a cleanup is performed to prevent the ROM or other modules via `device_config` from modifying our settings, allowing us to overwrite harmful changes
-- Tune the behavior of lmkd based on: Go Devices, Normal Devices with LRU, and Normal Devices with MGLRU. Ensuring that each device is treated individually
-- Make lmkd see the ideal compression ratio for each swap algorithm, being LRU 2.8x and MGLRU 3.1x, it is no longer based on the compression algorithm, but on the swap algorithm, after all the "universal standard" is lz4
+- Tune the lmkd behavior based on whether the device is a Go or a Normal, allowing it to respect the limitations of each SoC individually
 - SELinux can still be enabled
 
 ## Requirement
@@ -30,6 +29,9 @@ It was intended to be a fork of [LMKD-PSI-Activator](https://github.com/lululoid
 ## Installation
 
 - Install the module, restart your device, and have fun
+- The ZRAM/Swap values for lmkd are as follows:
+  - Go and Normal devices follow a similar pattern, only starting to consider deaths due to excessive ZRAM/Swap usage if only 10% or less of space remains
+  - The ZRAM compression ratio seen by lmkd depends strictly on the Swap Algorithm, being 2.8x/2x for Traditional LRU and 3.1x/3x for MGLRU
 - Other LMKs are not compatible, only lmkd is compatible
 
 ## FAQ
